@@ -388,14 +388,10 @@ def send_whatsapp_alert(cfg, payload):
     if not cfg.get("enabled"):
         return False, "Desactivado"
     msg_text = (
-        f"📈 CriptoPulse · Ganancia Total
-"
-        f"Par: {payload.get('moneda', 'CRIPTO')} ({payload.get('accion', 'OPERACIÓN')})
-"
-        f"Ganancia Operación: +${float(payload.get('ganancia_usd', 0.0)):,.2f}
-"
-        f"Ganancia Total: ${float(payload.get('ganancia_total_usd', payload.get('ganancia_usd', 0.0))):+,.2f}
-"
+        f"📈 CriptoPulse · Ganancia Total\n"
+        f"Par: {payload.get('moneda', 'CRIPTO')} ({payload.get('accion', 'OPERACIÓN')})\n"
+        f"Ganancia Operación: +${float(payload.get('ganancia_usd', 0.0)):,.2f}\n"
+        f"Ganancia Total: ${float(payload.get('ganancia_total_usd', payload.get('ganancia_usd', 0.0))):+,.2f}\n"
         f"Hora: {payload.get('hora', '')}"
     )
     if cfg.get("mode") == "webhook":
